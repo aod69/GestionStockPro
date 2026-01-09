@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <h1>Test Login Supabase</h1>
+  <div id="result"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://zjhxqzrufaygfasbehbc.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqaHhxenJ1ZmF5Z2Zhc2JlaGJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE2ODA4ODEsImV4cCI6MjA0NzI1Njg4MX0.DRq7HT_K5JUxhHr6_CUkk2aYR2sBaAr7E5GQKYBSz0E';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function testLogin() {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = '<p>Testing login...</p>';
+
+      try {
+        // Test 1: Login
+        const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+          email: 'aodsaidou17331@gmail.com',
+          password: 'test123'
+        });
+
+        if (authError) {
+          resultDiv.innerHTML += `<p style="color: red;">❌ Auth Error: ${authError.message}</p>`;
+          return;
+        }
+
+        resultDiv.innerHTML += `<p style="color: green;">✅ Login successful! User ID: ${authData.user.id}</p>`;
+
+        // Test 2: Read Profile
+        const { data: profileData, error: profileError } = await supabase
+          .from('profiles')
+          .select('*, companies:company_id(nom_entreprise, slug)')
+          .eq('id', authData.user.id)
+          .maybeSingle();
+
+        if (profileError) {
+          resultDiv.innerHTML += `<p style="color: red;">❌ Profile Error: ${profileError.message}</p>`;
+          return;
+        }
+
+        if (!profileData) {
+          resultDiv.innerHTML += `<p style="color: red;">❌ Profile not found!</p>`;
+          return;
+        }
+
+        resultDiv.innerHTML += `<p style="color: green;">✅ Profile loaded!</p>`;
+        resultDiv.innerHTML += `<pre>${JSON.stringify(profileData, null, 2)}</pre>`;
+
+      } catch (error) {
+        resultDiv.innerHTML += `<p style="color: red;">❌ Unexpected Error: ${error.message}</p>`;
+      }
+    }
+
+    testLogin();
+  </script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+/* ==================== TABLET RESPONSIVE SYSTEM ==================== */
+/* Optimized for iPad and Android tablets (all sizes and orientations) */
+
+/*
+  TABLET BREAKPOINTS STRATEGY:
+
+  - xs-tablet:    640px - 767px   (Small tablets portrait - iPad Mini portrait)
+  - tablet:       768px - 1023px  (Standard tablets - iPad portrait, small Android tablets landscape)
+  - lg-tablet:    1024px - 1365px (Large tablets - iPad Pro portrait, iPad landscape)
+  - xl-tablet:    1366px - 1536px (Extra large tablets - iPad Pro landscape)
+
+  These breakpoints ensure proper display on:
+  - iPad Mini (768×1024, 1024×768)
+  - iPad Air (820×1180, 1180×820)
+  - iPad Pro 11" (834×1194, 1194×834)
+  - iPad Pro 12.9" (1024×1366, 1366×1024)
+  - Android tablets 7"-13"
+*/
+
+:root {
+  /* Tablet-specific spacing */
+  --tablet-padding-sm: 1rem;      /* 16px */
+  --tablet-padding-md: 1.5rem;    /* 24px */
+  --tablet-padding-lg: 2rem;      /* 32px */
+  --tablet-padding-xl: 2.5rem;    /* 40px */
+
+  /* Tablet-specific gaps */
+  --tablet-gap-sm: 0.75rem;       /* 12px */
+  --tablet-gap-md: 1rem;          /* 16px */
+  --tablet-gap-lg: 1.5rem;        /* 24px */
+
+  /* Tablet touch targets (minimum 44x44px for comfortable touch) */
+  --tablet-touch-min: 44px;
+  --tablet-touch-comfortable: 48px;
+  --tablet-touch-large: 56px;
+
+  /* Tablet font sizes */
+  --tablet-text-xs: 0.8125rem;    /* 13px */
+  --tablet-text-sm: 0.875rem;     /* 14px */
+  --tablet-text-base: 0.9375rem;  /* 15px */
+  --tablet-text-md: 1rem;         /* 16px */
+  --tablet-text-lg: 1.125rem;     /* 18px */
+  --tablet-text-xl: 1.25rem;      /* 20px */
+
+  /* Tablet heading sizes */
+  --tablet-heading-h1: 2rem;      /* 32px */
+  --tablet-heading-h2: 1.5rem;    /* 24px */
+  --tablet-heading-h3: 1.25rem;   /* 20px */
+
+  /* Tablet sidebar width */
+  --tablet-sidebar-width: 240px;
+  --tablet-sidebar-collapsed: 64px;
+}
+
+/* ==================== SAFARI iPadOS NORMALIZATIONS ==================== */
+/* Fix Safari iPadOS specific rendering issues */
+@media (min-width: 768px) and (max-width: 1536px) {
+  /* Prevent Safari from resizing text automatically */
+  html {
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Fix flex container width issues in Safari */
+  .flex,
+  [class*="flex"] {
+    min-width: 0;
+  }
+
+  .flex > *,
+  [class*="flex"] > * {
+    min-width: 0;
+  }
+
+  /* Ensure grid items don't overflow */
+  .grid,
+  [class*="grid"] {
+    min-width: 0;
+  }
+
+  .grid > *,
+  [class*="grid"] > * {
+    min-width: 0;
+  }
+
+  /* Touch-optimized buttons */
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 40px;
+    min-width: 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent horizontal scroll */
+  body,
+  #root,
+  main {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Better text rendering on Retina displays */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ==================== SMALL TABLETS (640px - 767px) ==================== */
+/* iPad Mini portrait, small Android tablets */
+@media (min-width: 640px) and (max-width: 767px) {
+  /* Container adjustments */
+  .container {
+    padding-left: var(--tablet-padding-sm);
+    padding-right: var(--tablet-padding-sm);
+  }
+
+  /* Grid layouts - 2 columns for most content */
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--tablet-gap-md);
+  }
+
+  /* Typography */
+  h1 {
+    font-size: var(--tablet-heading-h1);
+  }
+
+  h2 {
+    font-size: var(--tablet-heading-h2);
+  }
+
+  h3 {
+    font-size: var(--tablet-heading-h3);
+  }
+
+  /* Touch targets */
+  button,
+  a.button,
+  .btn {
+    min-height: var(--tablet-touch-comfortable);
+    min-width: var(--tablet-touch-comfortable);
+    padding: 0.75rem 1rem;
+  }
+
+  /* Cards */
+  .card {
+    padding: var(--tablet-padding-md);
+  }
+}
+
+/* ==================== STANDARD TABLETS (768px - 1023px) ==================== */
+/* iPad portrait, Android tablets landscape */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Container - wider but not full desktop */
+  .container {
+    max-width: 100%;
+    padding-left: var(--tablet-padding-md);
+    padding-right: var(--tablet-padding-md);
+  }
+
+  /* Grid layouts - 3 columns optimal for this size */
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--tablet-gap-lg);
+  }
+
+  /* Dashboard grid - 3 columns for stats */
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--tablet-gap-md);
+  }
+
+  /* Typography */
+  body {
+    font-size: var(--tablet-text-base);
+  }
+
+  h1 {
+    font-size: var(--tablet-heading-h1);
+  }
+
+  h2 {
+    font-size: var(--tablet-heading-h2);
+  }
+
+  h3 {
+    font-size: var(--tablet-heading-h3);
+  }
+
+  /* Touch targets - comfortable size */
+  button,
+  a.button,
+  .btn {
+    min-height: var(--tablet-touch-comfortable);
+    min-width: var(--tablet-touch-comfortable);
+    padding: 0.75rem 1.25rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="search"],
+  textarea,
+  select {
+    min-height: var(--tablet-touch-comfortable);
+    font-size: var(--tablet-text-base);
+    padding: 0.75rem 1rem;
+  }
+
+  /* Cards - more padding */
+  .card {
+    padding: var(--tablet-padding-lg);
+  }
+
+  /* Sidebar - always visible but narrower */
+  .tablet-sidebar {
+    width: var(--tablet-sidebar-width);
+  }
+
+  /* Navigation items - larger touch targets */
+  nav a,
+  nav button {
+    min-height: var(--tablet-touch-comfortable);
+    padding: 0.75rem 1rem;
+    font-size: var(--tablet-text-base);
+  }
+
+  /* Table improvements */
+  table {
+    font-size: var(--tablet-text-sm);
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Modal sizing */
+  .modal-content {
+    max-width: 600px;
+    padding: var(--tablet-padding-lg);
+  }
+}
+
+/* ==================== LARGE TABLETS (1024px - 1365px) ==================== */
+/* iPad landscape, iPad Pro portrait */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  /* Container - full width with padding */
+  .container {
+    max-width: 100%;
+    padding-left: var(--tablet-padding-lg);
+    padding-right: var(--tablet-padding-lg);
+  }
+
+  /* Grid layouts - 4 columns optimal */
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--tablet-gap-lg);
+  }
+
+  /* Dashboard grid - 4 columns for stats */
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--tablet-gap-md);
+  }
+
+  /* Typography - slightly larger */
+  body {
+    font-size: var(--tablet-text-base);
+  }
+
+  h1 {
+    font-size: calc(var(--tablet-heading-h1) * 1.25);
+  }
+
+  h2 {
+    font-size: calc(var(--tablet-heading-h2) * 1.15);
+  }
+
+  h3 {
+    font-size: calc(var(--tablet-heading-h3) * 1.1);
+  }
+
+  /* Touch targets */
+  button,
+  a.button,
+  .btn {
+    min-height: var(--tablet-touch-comfortable);
+    min-width: var(--tablet-touch-comfortable);
+    padding: 0.75rem 1.5rem;
+  }
+
+  /* Cards */
+  .card {
+    padding: var(--tablet-padding-xl);
+  }
+
+  /* Sidebar - full size */
+  .tablet-sidebar {
+    width: 280px;
+  }
+
+  /* Two column layout for content + sidebar */
+  .tablet-layout-main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--tablet-gap-lg);
+  }
+
+  /* Modal sizing */
+  .modal-content {
+    max-width: 700px;
+    padding: var(--tablet-padding-xl);
+  }
+}
+
+/* ==================== EXTRA LARGE TABLETS (1366px - 1536px) ==================== */
+/* iPad Pro 12.9" landscape */
+@media (min-width: 1366px) and (max-width: 1536px) {
+  /* Container */
+  .container {
+    max-width: 1280px;
+    padding-left: var(--tablet-padding-xl);
+    padding-right: var(--tablet-padding-xl);
+  }
+
+  /* Grid layouts - 4-5 columns */
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--tablet-gap-lg);
+  }
+
+  /* Dashboard can show 5 or more columns */
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--tablet-gap-lg);
+  }
+
+  /* Cards */
+  .card {
+    padding: var(--tablet-padding-xl);
+  }
+
+  /* Modal sizing */
+  .modal-content {
+    max-width: 800px;
+  }
+}
+
+/* ==================== TABLET ORIENTATION SPECIFIC ==================== */
+
+/* Portrait orientation - narrower layouts */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  /* Reduce columns in portrait */
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Sidebar could be collapsible in portrait */
+  .tablet-sidebar-portrait {
+    width: var(--tablet-sidebar-collapsed);
+  }
+
+  /* Stack certain layouts */
+  .tablet-stack-portrait {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tablet-gap-md);
+  }
+}
+
+/* Landscape orientation - wider layouts */
+@media (min-width: 768px) and (max-width: 1365px) and (orientation: landscape) {
+  /* More columns in landscape */
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Full sidebar in landscape */
+  .tablet-sidebar-landscape {
+    width: var(--tablet-sidebar-width);
+  }
+
+  /* Two-column layouts work well */
+  .tablet-two-col-landscape {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--tablet-gap-lg);
+  }
+}
+
+/* ==================== TABLET-SPECIFIC UTILITIES ==================== */
+
+/* Hide on tablet only */
+.hide-tablet {
+  display: block;
+}
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+/* Show on tablet only */
+.show-tablet {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  .show-tablet {
+    display: block !important;
+  }
+}
+
+/* Tablet padding utilities */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .tablet-p-sm {
+    padding: var(--tablet-padding-sm);
+  }
+
+  .tablet-p-md {
+    padding: var(--tablet-padding-md);
+  }
+
+  .tablet-p-lg {
+    padding: var(--tablet-padding-lg);
+  }
+
+  .tablet-px-md {
+    padding-left: var(--tablet-padding-md);
+    padding-right: var(--tablet-padding-md);
+  }
+
+  .tablet-py-md {
+    padding-top: var(--tablet-padding-md);
+    padding-bottom: var(--tablet-padding-md);
+  }
+
+  .tablet-gap-md {
+    gap: var(--tablet-gap-md);
+  }
+
+  .tablet-gap-lg {
+    gap: var(--tablet-gap-lg);
+  }
+}
+
+/* ==================== TABLET LAYOUT COMPONENTS ==================== */
+
+/* Tablet sidebar always visible */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .tablet-layout {
+    display: grid;
+    grid-template-columns: var(--tablet-sidebar-width) 1fr;
+    min-height: 100vh;
+    gap: 0;
+  }
+
+  .tablet-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .tablet-main {
+    overflow-x: hidden;
+    padding: var(--tablet-padding-md);
+  }
+}
+
+/* Tablet navigation - larger touch areas */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .tablet-nav-item {
+    min-height: var(--tablet-touch-comfortable);
+    padding: 0.875rem 1rem;
+    font-size: var(--tablet-text-base);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tablet-nav-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+/* Tablet cards grid */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--tablet-gap-md);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .tablet-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--tablet-gap-lg);
+  }
+}
+
+/* Tablet table wrapper */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .tablet-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-primary);
+  }
+
+  .tablet-table {
+    width: 100%;
+    font-size: var(--tablet-text-sm);
+  }
+
+  .tablet-table th,
+  .tablet-table td {
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+  }
+
+  .tablet-table th {
+    font-size: var(--tablet-text-sm);
+    font-weight: var(--font-semibold);
+  }
+}
+
+/* Tablet form layouts */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .tablet-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--tablet-gap-md);
+  }
+
+  .tablet-form-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==================== TABLET SAFE AREAS (PWA) ==================== */
+
+/* iPadOS safe areas */
+@supports (padding: max(0px)) {
+  @media (min-width: 768px) and (max-width: 1365px) {
+    .tablet-safe-area {
+      padding-left: max(var(--tablet-padding-md), env(safe-area-inset-left));
+      padding-right: max(var(--tablet-padding-md), env(safe-area-inset-right));
+      padding-top: max(var(--tablet-padding-sm), env(safe-area-inset-top));
+      padding-bottom: max(var(--tablet-padding-sm), env(safe-area-inset-bottom));
+    }
+
+    .tablet-header-safe {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+
+    .tablet-footer-safe {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* ==================== TABLET SCROLLING IMPROVEMENTS ==================== */
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  /* Smooth scrolling for tablets */
+  .tablet-scroll-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar for tablets */
+  .tablet-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .tablet-scrollbar::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-full);
+  }
+
+  .tablet-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-border-secondary);
+    border-radius: var(--radius-full);
+  }
+
+  .tablet-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+  }
+}
+
+/* ==================== TABLET TOUCH OPTIMIZATIONS ==================== */
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  /* Prevent double-tap zoom on buttons */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Comfortable spacing between interactive elements */
+  .tablet-interactive-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  /* Larger hit areas for icons */
+  .tablet-icon-button {
+    min-width: var(--tablet-touch-comfortable);
+    min-height: var(--tablet-touch-comfortable);
+    padding: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+  }
+
+  /* Touch-friendly checkboxes and radios */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 24px;
+    min-height: 24px;
+    margin: 10px;
+  }
+
+  /* Touch-friendly select dropdowns */
+  select {
+    min-height: var(--tablet-touch-comfortable);
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    font-size: var(--tablet-text-base);
+  }
+}
+
+/* ==================== TABLET HOVER STATES ==================== */
+
+/* Since tablets support both touch and hover (with mouse/trackpad) */
+@media (min-width: 768px) and (max-width: 1365px) and (hover: hover) {
+  .tablet-hover:hover {
+    background-color: var(--color-bg-tertiary);
+    transition: background-color var(--transition-base);
+  }
+
+  .tablet-card-hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    transition: all var(--transition-base);
+  }
+
+  button:hover,
+  .btn:hover {
+    opacity: 0.9;
+    transition: opacity var(--transition-fast);
+  }
+}
+
+/* No hover for touch-only tablets */
+@media (min-width: 768px) and (max-width: 1365px) and (hover: none) {
+  .tablet-touch-feedback:active {
+    background-color: var(--color-bg-tertiary);
+    transform: scale(0.98);
+  }
+}
+
+/* ==================== TABLET SPECIFIC ANIMATIONS ==================== */
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  /* Faster animations for tablets */
+  .tablet-animate {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Smooth transitions */
+  .tablet-transition {
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Reduce motion on tablets if preferred */
+@media (min-width: 768px) and (max-width: 1365px) and (prefers-reduced-motion: reduce) {
+  .tablet-animate,
+  .tablet-transition {
+    animation: none !important;
+    transition: none !important;
+  }
+}

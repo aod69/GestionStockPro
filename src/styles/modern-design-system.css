@@ -1,0 +1,1019 @@
+/* Modern Design System - Professional UI/UX */
+
+/* ==================== TYPOGRAPHY SCALE ==================== */
+:root {
+  /* Font Sizes - Fluid & Responsive */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);      /* 11-12px */
+  --text-sm: clamp(0.8125rem, 0.75rem + 0.25vw, 0.875rem);     /* 13-14px */
+  --text-base: clamp(0.875rem, 0.8125rem + 0.25vw, 0.9375rem); /* 14-15px */
+  --text-md: clamp(0.9375rem, 0.875rem + 0.25vw, 1rem);        /* 15-16px */
+  --text-lg: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);        /* 16-18px */
+  --text-xl: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);           /* 18-20px */
+  --text-2xl: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);        /* 20-24px */
+  --text-3xl: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);          /* 24-30px */
+
+  /* Heading Sizes - Fluid & Responsive (Mobile-to-Desktop) */
+  --heading-h1: clamp(2.5rem, 6vw, 4rem);                      /* 40-64px */
+  --heading-h2: clamp(2rem, 4.5vw, 3rem);                      /* 32-48px */
+  --heading-h3: clamp(1.5rem, 3vw, 2.25rem);                   /* 24-36px */
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ==================== SPACING SCALE ==================== */
+  /* Numeric Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Semantic Spacing (rem-based) */
+  --space-xs: 0.5rem;   /* 8px - Extra small spacing */
+  --space-sm: 0.75rem;  /* 12px - Small spacing */
+  --space-md: 1rem;     /* 16px - Medium spacing */
+  --space-lg: 1.5rem;   /* 24px - Large spacing */
+  --space-xl: 2rem;     /* 32px - Extra large spacing */
+  --space-2xl: 3rem;    /* 48px - 2X large spacing */
+  --space-3xl: 4rem;    /* 64px - 3X large spacing */
+
+  /* ==================== COLOR PALETTE ==================== */
+  /* Primary - Blue */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+
+  /* Neutral - Gray */
+  --gray-25: #fcfcfd;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  /* Success - Green */
+  --green-50: #f0fdf4;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+
+  /* Warning - Orange */
+  --orange-50: #fff7ed;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+  --orange-700: #c2410c;
+
+  /* Error - Red */
+  --red-50: #fef2f2;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+
+  /* Purple */
+  --purple-50: #faf5ff;
+  --purple-500: #a855f7;
+  --purple-600: #9333ea;
+  --purple-700: #7e22ce;
+
+  /* ==================== SEMANTIC COLORS (LIGHT MODE) ==================== */
+  /* WCAG 2.1 AA Compliant (4.5:1 minimum contrast ratio) */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-tertiary: #f3f4f6;
+
+  --color-text-primary: #111827;      /* Contrast: 16.69:1 on white */
+  --color-text-secondary: #4b5563;    /* Contrast: 7.9:1 on white */
+  --color-text-tertiary: #6b7280;     /* Contrast: 4.9:1 on white */
+  --color-text-inverse: #ffffff;
+
+  --color-border-primary: #e5e7eb;
+  --color-border-secondary: #d1d5db;
+  --color-border-focus: #3b82f6;
+
+  --color-accent-primary: #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-active: #1d4ed8;
+
+  /* ==================== SHADOWS ==================== */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* ==================== BORDER RADIUS ==================== */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-2xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
+
+  /* ==================== TRANSITIONS ==================== */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ==================== Z-INDEX SCALE ==================== */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+
+  /* ==================== BREAKPOINTS ==================== */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* ==================== DARK MODE (FINARY STYLE) ==================== */
+/* WCAG 2.1 AA Compliant - Professional Dark Theme */
+[data-theme='dark'] {
+  /* Dark Mode Backgrounds */
+  --color-bg-primary: #0f1419;         /* Deep charcoal */
+  --color-bg-secondary: #1a1f28;       /* Slightly lighter */
+  --color-bg-tertiary: #252b36;        /* Card backgrounds */
+
+  /* Dark Mode Text - WCAG AA Compliant */
+  --color-text-primary: #f9fafb;       /* Contrast: 17.69:1 on #0f1419 */
+  --color-text-secondary: #d1d5db;     /* Contrast: 11.63:1 on #0f1419 */
+  --color-text-tertiary: #9ca3af;      /* Contrast: 6.38:1 on #0f1419 */
+  --color-text-inverse: #111827;
+
+  /* Dark Mode Borders */
+  --color-border-primary: #374151;
+  --color-border-secondary: #4b5563;
+  --color-border-focus: #60a5fa;
+
+  /* Dark Mode Accents */
+  --color-accent-primary: #60a5fa;
+  --color-accent-hover: #3b82f6;
+  --color-accent-active: #2563eb;
+
+  /* Dark Mode Shadows - Softer for dark backgrounds */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+
+  /* Override specific colors for dark mode */
+  --gray-50: #1a1f28;
+  --gray-100: #252b36;
+  --gray-200: #374151;
+  --gray-900: #f9fafb;
+}
+
+/* ==================== RESET & BASE STYLES ==================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* Accessibility standard - respects user preferences */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+/* ==================== FLUID TYPOGRAPHY - HEADINGS ==================== */
+/* Mobile-to-Desktop responsive scaling with clamp() */
+h1 {
+  font-size: var(--heading-h1);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-lg) 0;
+}
+
+h2 {
+  font-size: var(--heading-h2);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-md) 0;
+}
+
+h3 {
+  font-size: var(--heading-h3);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+
+/* Typography */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-md { font-size: var(--text-md); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+.text-3xl { font-size: var(--text-3xl); }
+
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+.leading-tight { line-height: var(--leading-tight); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+
+/* Colors */
+.text-gray-500 { color: var(--gray-500); }
+.text-gray-600 { color: var(--gray-600); }
+.text-gray-700 { color: var(--gray-700); }
+.text-gray-900 { color: var(--gray-900); }
+
+.bg-white { background-color: white; }
+.bg-gray-50 { background-color: var(--gray-50); }
+
+/* Semantic Color Utilities - Dark Mode Compatible */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary { color: var(--color-text-tertiary); }
+
+.bg-primary { background-color: var(--color-bg-primary); }
+.bg-secondary { background-color: var(--color-bg-secondary); }
+.bg-tertiary { background-color: var(--color-bg-tertiary); }
+
+.border-primary { border-color: var(--color-border-primary); }
+.border-secondary { border-color: var(--color-border-secondary); }
+
+/* Shadows */
+.shadow-xs { box-shadow: var(--shadow-xs); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* Border Radius */
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-2xl { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* Semantic Spacing Utilities (rem-based) */
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+.p-2xl { padding: var(--space-2xl); }
+.p-3xl { padding: var(--space-3xl); }
+
+.m-xs { margin: var(--space-xs); }
+.m-sm { margin: var(--space-sm); }
+.m-md { margin: var(--space-md); }
+.m-lg { margin: var(--space-lg); }
+.m-xl { margin: var(--space-xl); }
+.m-2xl { margin: var(--space-2xl); }
+.m-3xl { margin: var(--space-3xl); }
+
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+/* ==================== RESPONSIVE CONTAINER ==================== */
+/* Updated to use semantic rem-based spacing */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding-left: var(--space-xl);
+    padding-right: var(--space-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
+}
+
+/* ==================== RESPONSIVE GRID ==================== */
+/* Updated to use semantic rem-based spacing */
+.grid-responsive {
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: var(--radius-full);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: var(--radius-full);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==================== MOBILE-FIRST RESPONSIVE LAYOUT ==================== */
+
+/* Dashboard/Sidebar Grid Layout - Mobile First */
+.dashboard-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 0;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .dashboard-wrapper {
+    grid-template-columns: 256px 1fr;
+  }
+}
+
+/* Flexbox Mobile Fixes - Prevent Horizontal Overflow */
+.flex-container-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.toolbar,
+.card-header,
+.action-row,
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+/* ==================== TEXT OVERFLOW FIXES ==================== */
+
+/* Prevent Text Overflow/Debordement */
+.data-panel,
+.content-body,
+.table-cell,
+.user-content,
+.text-content {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Long URL/String Breaking */
+.break-long-text {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+
+/* ==================== TOUCH TARGET OPTIMIZATION (WCAG) ==================== */
+
+/* Minimum 44x44px touch targets for mobile */
+@media (max-width: 767px) {
+  button,
+  a.button,
+  input[type="button"],
+  input[type="submit"],
+  .btn,
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* Input fields - mobile optimized */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="search"],
+  textarea,
+  select {
+    min-height: 44px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* Interactive elements spacing */
+  .interactive-row {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  /* Icon buttons */
+  .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Navigation items */
+  nav a,
+  nav button {
+    min-height: 44px;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* Checkbox and radio larger hit areas */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 20px;
+    min-height: 20px;
+    margin: 12px;
+  }
+}
+
+/* ==================== MOBILE RESPONSIVE UTILITIES ==================== */
+
+/* Prevent horizontal scroll */
+.mobile-no-overflow {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Mobile-friendly cards */
+@media (max-width: 767px) {
+  .card {
+    padding: var(--space-md);
+  }
+
+  .card-compact {
+    padding: var(--space-sm);
+  }
+}
+
+/* Mobile Typography Adjustments */
+@media (max-width: 767px) {
+  .mobile-text-sm {
+    font-size: var(--text-sm);
+  }
+
+  .mobile-text-base {
+    font-size: var(--text-base);
+  }
+
+  /* Reduce heading sizes on very small screens */
+  h1 {
+    margin-bottom: var(--space-md);
+  }
+
+  h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  h3 {
+    margin-bottom: var(--space-xs);
+  }
+}
+
+/* ==================== MOBILE GRID IMPROVEMENTS ==================== */
+
+/* Responsive Grid System */
+.grid-mobile-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .grid-mobile-1 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-mobile-1 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Auto-fit grid for cards */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 767px) {
+  .grid-auto-fit {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+}
+
+/* ==================== RESPONSIVE TABLE FIXES ==================== */
+
+/* Mobile table improvements */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  word-break: break-word;
+}
+
+thead {
+  background-color: var(--color-bg-tertiary);
+}
+
+th,
+td {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Mobile table responsiveness */
+@media (max-width: 767px) {
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: var(--space-md);
+  }
+
+  .table-responsive table {
+    min-width: 100%;
+    font-size: var(--text-sm);
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    padding: var(--space-xs) var(--space-sm);
+    white-space: nowrap;
+  }
+
+  /* Stack table on very small screens */
+  .table-stack thead {
+    display: none;
+  }
+
+  .table-stack tr {
+    display: block;
+    margin-bottom: var(--space-md);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+  }
+
+  .table-stack td {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-xs) 0;
+    border: none;
+    white-space: normal;
+  }
+
+  .table-stack td::before {
+    content: attr(data-label);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-secondary);
+    margin-right: var(--space-sm);
+  }
+}
+
+/* ==================== FORM MOBILE IMPROVEMENTS ==================== */
+
+/* Form groups with proper spacing */
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+@media (max-width: 767px) {
+  .form-row {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .form-group {
+    margin-bottom: var(--space-sm);
+  }
+}
+
+/* ==================== MOBILE NAVIGATION IMPROVEMENTS ==================== */
+
+/* Mobile-friendly navigation */
+.nav-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nav-mobile a,
+.nav-mobile button {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ==================== CUMULATIVE LAYOUT SHIFT (CLS) PREVENTION ==================== */
+
+/* Image aspect ratio preservation */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.img-aspect-square {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.img-aspect-video {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.img-aspect-portrait {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Skeleton loading states to prevent layout shift */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-tertiary) 0%,
+    var(--color-border-primary) 50%,
+    var(--color-bg-tertiary) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-text {
+  height: 1em;
+  margin-bottom: 0.5em;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-title {
+  height: 2em;
+  width: 60%;
+  margin-bottom: 1em;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-card {
+  height: 200px;
+  border-radius: var(--radius-lg);
+}
+
+/* Dynamic content placeholders with fixed dimensions */
+.data-placeholder {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border-primary);
+}
+
+.stat-card-placeholder {
+  min-height: 120px;
+  aspect-ratio: 1.5 / 1;
+}
+
+.table-placeholder {
+  min-height: 400px;
+}
+
+/* Reserve space for dynamic content */
+.content-reserved {
+  min-height: var(--min-content-height, 200px);
+  position: relative;
+}
+
+/* ==================== KEYBOARD ACCESSIBILITY (WCAG AA) ==================== */
+
+/* Visible focus indicators for all interactive elements */
+*:focus {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  transition: outline-offset var(--transition-fast);
+}
+
+/* Enhanced focus for primary actions */
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Focus styles for form inputs */
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="tel"]:focus-visible,
+input[type="search"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 0;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Focus styles for navigation items */
+nav a:focus-visible,
+nav button:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: -2px;
+  background-color: var(--color-bg-tertiary);
+}
+
+/* Focus styles for cards and interactive panels */
+.card:focus-visible,
+.card-hover:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-accent-primary);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  z-index: 100;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-semibold);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* High contrast focus for dark mode */
+[data-theme='dark'] button:focus-visible,
+[data-theme='dark'] a:focus-visible,
+[data-theme='dark'] input:focus-visible,
+[data-theme='dark'] textarea:focus-visible,
+[data-theme='dark'] select:focus-visible {
+  outline-color: var(--color-accent-primary);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2);
+}
+
+/* ==================== UTILITY CLASSES FOR MOBILE ==================== */
+
+/* Hide/Show based on screen size */
+.hide-mobile {
+  display: block;
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none;
+  }
+
+  .show-mobile {
+    display: block;
+  }
+}
+
+/* Flexible spacing for mobile */
+@media (max-width: 767px) {
+  .mobile-px-sm {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+
+  .mobile-py-sm {
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+  }
+
+  .mobile-gap-sm {
+    gap: var(--space-sm);
+  }
+}
+
+/* ==================== PERFORMANCE OPTIMIZATIONS ==================== */
+
+/* GPU acceleration for animations */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Optimize paint for fixed elements */
+.fixed-optimized {
+  position: fixed;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton {
+    animation: none;
+    background: var(--color-bg-tertiary);
+  }
+}
+
+/* Content visibility for off-screen content */
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* ==================== PRINT STYLES ==================== */
+
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  @page {
+    margin: 2cm;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
